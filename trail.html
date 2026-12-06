@@ -45,7 +45,7 @@ for(let y=2026,m=9;;m++){if(m>11){m=0;y++}const a=iso(new Date(y,m,1)),b=iso(new
 const f=new Date(first+"T00:00:00");const w0=new Date(f);w0.setDate(f.getDate()-((f.getDay()+6)%7));for(let d=new Date(w0);iso(d)<=today;d.setDate(d.getDate()+7)){const e=new Date(d);e.setDate(e.getDate()+6);const a=iso(d),b=iso(e);const lab=(d.getMonth()==e.getMonth()?d.getDate():d.getDate()+" "+MO[d.getMonth()])+" to "+e.getDate()+" "+MO[e.getMonth()];P.push([lab,a,b,"w"])}
 const inP=(s,p)=>s[0]>=p[1]&&s[0]<=p[2];const has=p=>M.s.some(s=>inP(s,p));
 const wk=P.map((p,i)=>[p,i]).filter(([p])=>p[3]=="w");const lastW=wk.filter(([p])=>has(p)).pop();
-let cur=lastW?lastW[1]:0;const off=new Set();let sel=null;
+let cur=lastW?lastW[1]:0;const off=new Set();let sel=null;{const qc=new URLSearchParams(location.search).get("county");if(qc&&M.p[qc]){sel=qc;cur=0}}
 const per=document.getElementById("tmper");
 const opt=([p,i])=>`<option value="${i}">${p[0]}${has(p)?"":" (none logged yet)"}</option>`;
 per.innerHTML=opt([P[0],0])+'<optgroup label="By month">'+P.map((p,i)=>[p,i]).filter(([p])=>p[3]=="m").reverse().map(opt).join("")+'</optgroup><optgroup label="By week">'+wk.slice().reverse().map(opt).join("")+'</optgroup>';
