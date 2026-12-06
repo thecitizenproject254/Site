@@ -2392,3 +2392,10 @@ input.find{font:16px var(--sans);min-height:46px;padding:8px 12px;border:1px sol
 @media(max-width:900px){.tline{display:block;border-top:0;border-left:2px solid var(--ink);margin-left:6px}.tline li{padding:0 0 16px 20px}.tline li::before{left:-7px;top:2px}}
 .doors3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px;margin-top:14px}
 .acard img{object-fit:contain!important;background:#fff}
+/* Sub-tabs: distinct pill bar so they are hard to miss */
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:0;margin-top:20px;padding:5px;background:#ede9fe;border-radius:999px;width:fit-content;max-width:100%}
+.subtabs a{color:#4c1d95;font-weight:600;padding:8px 16px;border-radius:999px;box-shadow:none}
+.subtabs a:hover{background:#ddd6fe}
+.subtabs a[aria-current]{background:#6d28d9;color:#fff;box-shadow:none}
+@media(max-width:600px){.subtabs{border-radius:14px}.subtabs a{padding:7px 12px;font-size:14px}}
+.subtabs:not(:has(a + a)){display:none}
